@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  # Main simulator service
+  simulator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: test
+    container_name: cap-theorem-simulator
+    image: cap-theorem-simulator:latest
+    environment:
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - .:/app
+      - /app/__pycache__
+    stdin_open: true
+    tty: true
+    command: python simulator.py
+
+  # Test service
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: test
+    container_name: cap-theorem-tests
+    image: cap-theorem-simulator:test
+    environment:
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - .:/app
+      - /app/__pycache__
+    command: python test_scenarios.py
+
+  # Development service
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev
+    container_name: cap-theorem-dev
+    image: cap-theorem-simulator:dev
+    environment:
+      PYTHONUNBUFFERED: "1"
+      PYTHONPATH: "/app"
+    volumes:
+      - .:/app
+      - /app/__pycache__
+    stdin_open: true
+    tty: true
+    command: /bin/bash

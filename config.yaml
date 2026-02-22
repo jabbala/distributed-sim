@@ -1,0 +1,112 @@
+# CAP Theorem Distributed System Simulator Configuration
+
+# System Configuration
+system:
+  name: "CAP Theorem Simulator"
+  version: "1.0"
+  
+# Node Configuration
+nodes:
+  leader:
+    id: "leader-1"
+    role: "leader"
+    replication_delay_ms: 100
+  
+  replicas:
+    count: 2
+    replication_delay_ms: 100
+    heartbeat_interval_ms: 1000
+
+# Network Configuration
+network:
+  # Simulated network latency in milliseconds
+  latency_ms: 20
+  
+  # Message drop rate (0.0 = no drops, 1.0 = all dropped)
+  drop_rate: 0.0
+  
+  # Probability of network partition (0.0 = never, 1.0 = always)
+  partition_probability: 0.05
+  
+  # Duration of network partition in milliseconds
+  partition_duration_ms: 5000
+
+# CAP Theorem Modes
+cap_modes:
+  # AP: Availability + Partition Tolerance (Eventual Consistency)
+  # - Always accept writes
+  # - Data eventually consistent across replicas
+  # - May return stale data on reads
+  ap:
+    name: "Availability + Partition Tolerance"
+    consistency: "Eventual"
+    availability: "High"
+    partition_tolerance: "Yes"
+    use_case: "Social media, caching"
+  
+  # CP: Consistency + Partition Tolerance (Limited Availability)
+  # - Require majority quorum for writes
+  # - Strong consistency maintained
+  # - May reject writes if partition occurs
+  cp:
+    name: "Consistency + Partition Tolerance"
+    consistency: "Strong"
+    availability: "Limited"
+    partition_tolerance: "Yes"
+    use_case: "Banking, financial systems"
+  
+  # CA: Consistency + Availability (No Partition Tolerance)
+  # - Require all replicas acknowledge writes
+  # - Strong consistency
+  # - Can't handle network partitions
+  ca:
+    name: "Consistency + Availability"
+    consistency: "Strong"
+    availability: "High"
+    partition_tolerance: "No"
+    use_case: "Traditional RDBMS, local systems"
+
+# Replication Configuration
+replication:
+  # Replication mode: sync or async
+  mode: "async"
+  
+  # Timeout for replication acknowledgment (milliseconds)
+  ack_timeout_ms: 5000
+  
+  # Resend failed replication attempts
+  enable_retry: true
+  
+  # Maximum retry attempts
+  max_retries: 3
+
+# Client Configuration
+client:
+  # Number of client threads
+  num_clients: 1
+  
+  # Prefer reading from replicas (vs leader)
+  prefer_replicas: false
+  
+  # Request timeout in milliseconds
+  request_timeout_ms: 10000
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "simulator.log"
+
+# Simulation Configuration
+simulation:
+  # Enable detailed logging
+  verbose: false
+  
+  # Random seed for reproducibility
+  random_seed: 42
+  
+  # Simulation time step in milliseconds
+  time_step_ms: 10
+  
+  # Total simulation duration in seconds
+  duration_seconds: 60
